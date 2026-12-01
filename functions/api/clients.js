@@ -3,7 +3,33 @@
 
 const GITHUB_REPO = "enmuse/website-rental-mono-repo";
 const GITHUB_FILE_PATH = "data/clients.json";
-const REQUIRED_PIN = "8280";
+const ALLOWED_CORS_ORIGINS = new Set([
+  "https://ridgelinetrade.com",
+  "https://www.ridgelinetrade.com",
+  "https://clients.ridgelinetrade.com",
+  "https://preview.ridgelinetrade.com",
+  "https://wnc-client-sites.pages.dev"
+]);
+
+function safeEqual(a, b) {
+  const s1 = String(a || "");
+  const s2 = String(b || "");
+  if (!s1 || !s2 || s1.length !== s2.length) return false;
+  let diff = 0;
+  for (let i = 0; i < s1.length; i++) diff |= s1.charCodeAt(i) ^ s2.charCodeAt(i);
+  return diff === 0;
+}
+
+function getCorsOrigin(request) {
+  const origin = request?.headers?.get("Origin") || "";
+  if (!origin) return "https://clients.ridgelinetrade.com";
+  if (ALLOWED_CORS_ORIGINS.has(origin)) return origin;
+  try {
+    const u = new URL(origin);
+    if (u.hostname === "localhost" || u.hostname === "127.0.0.1" || u.hostname.endsWith(".wnc-client-sites.pages.dev")) return origin;
+  } catch {}
+  return "https://clients.ridgelinetrade.com";
+}
 
 function utf8ToBase64(str) {
   const bytes = new TextEncoder().encode(str);
@@ -24,23 +50,24 @@ function base64ToUtf8(base64) {
   return new TextDecoder().decode(bytes);
 }
 
-function jsonResponse(data, status = 200) {
+function jsonResponse(data, status = 200, request = null) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json",
-      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Origin": getCorsOrigin(request),
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, X-Ops-Pin",
+      "Vary": "Origin",
     },
   });
 }
 
-export async function onRequestOptions() {
+export async function onRequestOptions(context) {
   return new Response(null, {
     status: 204,
     headers: {
-      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Origin": getCorsOrigin(context.request),
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, X-Ops-Pin",
     },
@@ -113,9 +140,13 @@ export async function onRequestPost(context) {
   const { pin, action, client } = body;
   const headerPin = context.request.headers.get("X-Ops-Pin");
 
-  // 1. PIN Security Authorization
-  if (pin !== REQUIRED_PIN && headerPin !== REQUIRED_PIN) {
-    return jsonResponse({ error: "Unauthorized: Invalid PIN" }, 403);
+  // 1. PIN Security Authorization (from Cloudflare Pages secret OPS_PIN)
+  const requiredPin = (context.env.OPS_PIN || context.env.ADMIN_PIN || "").trim();
+  if (!requiredPin) {
+    return jsonResponse({ error: "Server OPS_PIN not configured" }, 503, context.request);
+  }
+  if (!safeEqual(pin, requiredPin) && !safeEqual(headerPin, requiredPin)) {
+    return jsonResponse({ error: "Unauthorized: Invalid PIN" }, 403, context.request);
   }
 
   if (!client || typeof client !== "object") {
