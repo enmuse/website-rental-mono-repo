@@ -32,3 +32,6 @@ dist/
 *.env
 service_account.json
 credentials.json
+
+# Agent & backup shields
+*.bak
