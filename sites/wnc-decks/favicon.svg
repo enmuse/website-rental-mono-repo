@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <!-- Cantilevered Mountain Deck Framing & Cable Railings -->
+  <rect width="64" height="64" rx="14" fill="#030712"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#f97316" stroke-width="1.5" stroke-opacity="0.6"/>
+  <rect x="14" y="22" width="4.5" height="34" rx="1.5" fill="#7c2d12" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="45.5" y="22" width="4.5" height="34" rx="1.5" fill="#7c2d12" stroke="#ea580c" stroke-width="0.8"/>
+  <rect x="8" y="22" width="48" height="5" rx="1.5" fill="#ea580c"/>
+  <line x1="8" y1="24.5" x2="56" y2="24.5" stroke="#fed7aa" stroke-width="0.8" opacity="0.6"/>
+  <line x1="11" y1="11" x2="53" y2="11" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+  <line x1="16" y1="14.5" x2="48" y2="14.5" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 1.5"/>
+  <line x1="16" y1="18" x2="48" y2="18" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 1.5"/>
+  <line x1="14" y1="11" x2="14" y2="22" stroke="#ea580c" stroke-width="2"/>
+  <line x1="50" y1="11" x2="50" y2="22" stroke="#ea580c" stroke-width="2"/>
+  <line x1="32" y1="11" x2="32" y2="22" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="12" y="32" width="40" height="4.5" rx="1.2" fill="#c2410c"/>
+  <rect x="16" y="41" width="32" height="4" rx="1.2" fill="#9a3412"/>
+  <path d="M6 56C20 53 38 49 58 45" stroke="#431407" stroke-width="2" stroke-linecap="round"/>
+</svg>

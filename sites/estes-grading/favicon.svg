@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none">
+  <style>
+    .exc-soil { stroke: #78350f; }
+    .exc-track { fill: #1e293b; stroke: #0f172a; }
+    .exc-wheel { fill: #94a3b8; }
+    .exc-body { fill: #c2410c; stroke: #9a3412; }
+    .exc-glass { fill: #bae6fd; stroke: #0284c7; }
+    .exc-boom { stroke: #c2410c; }
+    .exc-arm { stroke: #ea580c; }
+    .exc-piston { stroke: #64748b; }
+    .exc-bucket { fill: #1e293b; stroke: #0f172a; }
+    .exc-teeth { stroke: #f59e0b; }
+    @media (prefers-color-scheme: dark) {
+      .exc-soil { stroke: #b45309; }
+      .exc-track { fill: #334155; stroke: #1e293b; }
+      .exc-wheel { fill: #cbd5e1; }
+      .exc-body { fill: #ea580c; stroke: #c2410c; }
+      .exc-glass { fill: #7dd3fc; stroke: #38bdf8; }
+      .exc-boom { stroke: #fb923c; }
+      .exc-arm { stroke: #f97316; }
+      .exc-piston { stroke: #94a3b8; }
+      .exc-bucket { fill: #0f172a; stroke: #334155; }
+      .exc-teeth { stroke: #fbbf24; }
+    }
+  </style>
+  
+  <!-- Excavated Mountain Soil / Mound -->
+  <path class="exc-soil" d="M15 21.5c1.5-2.5 4-3.2 7-1.5" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Excavator Crawler Track -->
+  <rect class="exc-track" x="1.5" y="16.5" width="12.5" height="4.5" rx="2.25" stroke-width="0.8"/>
+  <!-- Track Rollers -->
+  <circle class="exc-wheel" cx="4.2" cy="18.75" r="0.9"/>
+  <circle class="exc-wheel" cx="7.75" cy="18.75" r="0.9"/>
+  <circle class="exc-wheel" cx="11.3" cy="18.75" r="0.9"/>
+  
+  <!-- House / Engine Chassis & Cab -->
+  <path class="exc-body" d="M2.5 16.5V11a1 1 0 0 1 1-1h4.2l3.8 3v3.5z" stroke-width="0.7"/>
+  <!-- Cab Window -->
+  <path class="exc-glass" d="M6.2 10.7h2l2.3 2.3h-4.3z" stroke-width="0.5"/>
+  
+  <!-- Hydraulic Boom Cylinder -->
+  <line class="exc-piston" x1="8.5" y1="12.5" x2="12" y2="7.5" stroke-width="0.9"/>
+  <!-- Main Hydraulic Boom -->
+  <path class="exc-boom" d="M9.5 13.5L13 5" stroke-width="2.3" stroke-linecap="round"/>
+  <!-- Dipper Stick -->
+  <path class="exc-arm" d="M13 5L18.5 9.5" stroke-width="2.1" stroke-linecap="round"/>
+  
+  <!-- Digging Bucket -->
+  <path class="exc-bucket" d="M18.5 9.5l2.2 3.8c-1.5 1.6-3.8 1.3-4.9 0l-.6-2.4z" stroke-width="0.7"/>
+  <!-- Bucket Teeth -->
+  <path class="exc-teeth" d="M19.6 14.5l.7 1.1M18.2 14.8l.5 1.1M16.8 14.3l.3 1.1" stroke-width="0.9" stroke-linecap="round"/>
+</svg>

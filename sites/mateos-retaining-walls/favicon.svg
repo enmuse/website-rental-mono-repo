@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none">
+  <style>
+    .slope { fill: #15803d; }
+    .pine { fill: #166534; }
+    .capstone { fill: #c2410c; }
+    .block-dark { fill: #1e293b; }
+    .block-light { fill: #334155; }
+    .ground { stroke: #0f172a; }
+    @media (prefers-color-scheme: dark) {
+      .slope { fill: #22c55e; }
+      .pine { fill: #16a34a; }
+      .capstone { fill: #fb923c; }
+      .block-dark { fill: #64748b; }
+      .block-light { fill: #94a3b8; }
+      .ground { stroke: #cbd5e1; }
+    }
+  </style>
+  <!-- Retained Mountain Hillside / Slope -->
+  <path class="slope" d="M2 21 C2.5 16, 4.5 10.5, 7.5 6.5 L7.5 21 Z"/>
+  <!-- Mountain Pine Tree on upper bank -->
+  <path class="pine" d="M4.5 2.5 L6.8 6.2 H5.8 L7.8 9.5 H1.8 L3.8 6.2 H2.8 Z"/>
+  <!-- Wall Capstone (Coping Unit in Terracotta) -->
+  <rect class="capstone" x="7" y="6" width="15" height="3" rx="0.75"/>
+  <!-- Course 1 (Upper Segmental Blocks) -->
+  <rect class="block-light" x="8" y="10" width="6.5" height="3.2" rx="0.5"/>
+  <rect class="block-dark" x="15.2" y="10" width="6.8" height="3.2" rx="0.5"/>
+  <!-- Course 2 (Middle Staggered Blocks) -->
+  <rect class="block-dark" x="8.8" y="14" width="4" height="3.2" rx="0.5"/>
+  <rect class="block-light" x="13.4" y="14" width="4.8" height="3.2" rx="0.5"/>
+  <rect class="block-dark" x="18.8" y="14" width="3.2" height="3.2" rx="0.5"/>
+  <!-- Course 3 (Foundation Base Blocks) -->
+  <rect class="block-light" x="9.5" y="18" width="6" height="2.8" rx="0.5"/>
+  <rect class="block-dark" x="16.1" y="18" width="5.9" height="2.8" rx="0.5"/>
+  <!-- Sub-base Compaction Line -->
+  <path class="ground" d="M1 21.5 H23" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
